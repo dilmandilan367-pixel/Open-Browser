@@ -15,3 +15,9 @@ Google sign-in identifies the browser profile only. It does not sync bookmarks o
 ## Scope
 
 Tabs and navigation are managed by the shell. Bookmarks are stored locally in the shell webview. Each tab recreates its page view when switched, so its back history is not retained. The platform webview supplies cookies and rendering. This is an early browser shell, without extensions, download management, a dedicated browser engine, or production security hardening.
+
+## Installers
+
+The **Desktop installers** GitHub Actions workflow builds a branded Windows NSIS installer and a macOS disk image. Open the [Actions page](https://github.com/dilmandilan367-pixel/Open-Browser/actions/workflows/installers.yml), select a successful run, and download the artifact for your operating system. You can also start a build with **Run workflow**.
+
+For local packaging, install the Tauri CLI and run `cargo tauri build` on the target operating system. Windows produces an NSIS .exe and macOS produces a .dmg under `target/release/bundle/`. The macOS disk image uses a drag-to-Applications layout. Installers are unsigned until signing credentials are configured.
