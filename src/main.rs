@@ -47,8 +47,9 @@ fn history(app:tauri::AppHandle, action:String) -> Result<(),String> {
     Ok(())
 }
 mod auth;
+mod site_icon;
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![show_page, hide_page, resize_page, history, auth::google_sign_in])
+        .invoke_handler(tauri::generate_handler![show_page, hide_page, resize_page, history, auth::google_sign_in, site_icon::site_icon])
         .run(tauri::generate_context!()).expect("error running Open Browser");
 }

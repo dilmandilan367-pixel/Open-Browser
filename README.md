@@ -6,9 +6,15 @@ A Rust-powered desktop browser shell with a restrained, macOS-inspired workspace
 
 Install Rust, the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/), and the Tauri CLI (`cargo install tauri-cli --version "^2"`). From the repository root run `cargo tauri dev`.
 
+## Search and icons
+
+Searches from the address bar and new-tab page use DuckDuckGo. Common site marks are bundled locally from [Simple Icons](https://simpleicons.org/) (CC0 project license, subject to brand trademark rights). Other sites use their conventional favicon when a public address and a supported image are available. Requests are limited in size and do not follow redirects.
+
 ## Google sign-in
 
-Create a Google Cloud OAuth client of type **Desktop app**, configure the consent screen and add test users if required. Set `OPEN_BROWSER_GOOGLE_CLIENT_ID` before launching. If the client requires a secret, also set `OPEN_BROWSER_GOOGLE_CLIENT_SECRET`. Sign-in opens the system browser and returns through a loopback callback with PKCE and state validation. The profile is held in memory for the current session. No Google tokens are saved.
+Click **Sign in** and enter the client ID for a Google Cloud OAuth client of type **Desktop app**. Expand the optional client secret field if your client requires it. This is an OAuth client ID, not a Google API key. You can choose to remember the client ID locally. The secret is held only in memory for the current session.
+
+Configure the consent screen and add test users if required. Sign-in opens the system browser and returns through a loopback callback with PKCE and state validation. The profile is held in memory for the current session. Google tokens are not saved.
 
 Google sign-in identifies the browser profile only. It does not sync bookmarks or sign websites into Google. Some websites, including Google services, may reject embedded webviews.
 

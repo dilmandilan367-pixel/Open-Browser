@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open Browser">
+<defs>
+<linearGradient id="base" x2=".85" y2="1"><stop stop-color="#789bb8"/><stop offset=".52" stop-color="#486c91"/><stop offset="1" stop-color="#263f60"/></linearGradient>
+<linearGradient id="ring" x2=".8" y2="1"><stop stop-color="#f2f9ff"/><stop offset=".5" stop-color="#a9cbe0"/><stop offset="1" stop-color="#668bad"/></linearGradient>
+<linearGradient id="needle" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a7d8e6"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="62" height="62" rx="17" fill="url(#base)"/>
+<rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#fff" stroke-opacity=".23"/>
+<path d="M31 10 52 31 31 52 10 31Z" fill="#233e5b" opacity=".45" transform="translate(1 2)"/>
+<path d="M31 10 52 31 31 52 10 31Zm0 7L17 31l14 14 14-14Z" fill="url(#ring)" fill-rule="evenodd"/>
+<path d="m39 22-6 13-13 6 6-13Z" fill="url(#needle)"/>
+<path d="m39 22-6 13-7-7Z" fill="#fff"/>
+</svg>

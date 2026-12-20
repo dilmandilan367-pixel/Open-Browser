@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <aside class="sidebar">
-<div class="brand"><span class="mark">◈</span><strong>Open Browser</strong></div>
+<div class="brand"><img class="mark" src="logo.svg" alt=""><strong>Open Browser</strong></div>
 <div class="section-head">WORKSPACE <button id="new" title="New tab">+</button></div>
 <div id="tabs"></div>
 <div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page">+</button></div>
@@ -13,11 +13,12 @@
 <header class="toolbar">
 <div class="nav"><button id="back" title="Back"></button><button id="forward" title="Forward"></button><button id="reload" title="Reload"></button></div>
 <form id="addressForm"><span id="addressIcon"></span><input id="address" aria-label="Search or enter address" placeholder="Search or enter a website name" autocomplete="off" spellcheck="false"><button type="button" id="star" title="Bookmark page"></button></form>
-<button id="signin" class="signin"><span class="google">G</span> <span id="signinText">Sign in</span></button>
+<button id="signin" class="signin"><img class="google" src="icons/google.svg" alt=""> <span id="signinText">Sign in</span></button>
 </header>
 <div id="viewport">
 <div id="home" class="home">
 <div class="intro"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>New tab</h1><p>Your space to explore.</p></div>
+<form id="homeSearch" class="home-search"><span id="homeSearchIcon"></span><input id="homeQuery" aria-label="Search DuckDuckGo" placeholder="Search with DuckDuckGo or enter a URL" autocomplete="off"><button type="submit" aria-label="Search">Search <span>↗</span></button></form>
 <div class="landscape"><div class="art"></div><div class="art-label"><span>OPEN COLLECTION</span><b>Coastal dusk</b></div><div class="art-index">01 / 01</div></div>
 <div class="quick-head"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
 <div class="quick" id="quick"></div>
@@ -25,5 +26,17 @@
 </div>
 </div>
 </main>
+<dialog id="authDialog" aria-labelledby="authTitle">
+<form id="authForm">
+<div class="dialog-top"><span class="dialog-icon"><img src="icons/google.svg" alt=""></span><button type="button" id="authClose" aria-label="Close">×</button></div>
+<h2 id="authTitle">Connect your Google account</h2>
+<p>Enter your Google Desktop OAuth client ID to continue in your system browser.</p>
+<label for="clientId">Google OAuth client ID</label>
+<input id="clientId" name="clientId" placeholder="…apps.googleusercontent.com" autocomplete="off" required>
+<details><summary>Client secret (if required)</summary><label for="clientSecret">OAuth client secret</label><input id="clientSecret" type="password" autocomplete="off" placeholder="Optional"></details>
+<label class="remember"><input id="rememberId" type="checkbox" checked> Remember client ID on this device</label>
+<div id="authError" role="alert"></div>
+<div class="dialog-actions"><button type="button" id="authCancel">Cancel</button><button type="submit" id="authSubmit">Continue with Google</button></div>
+</form></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script></body></html>

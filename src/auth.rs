@@ -9,8 +9,12 @@ fn random() -> String {
     let mut b=[0u8;32]; OsRng.fill_bytes(&mut b); URL_SAFE_NO_PAD.encode(b)
 }
 #[tauri::command]
-pub async fn google_sign_in() -> Result<Profile,String> {
-    let client_id=std::env::var("OPEN_BROWSER_GOOGLE_CLIENT_ID").map_err(|_|"Set OPEN_BROWSER_GOOGLE_CLIENT_ID to a Google Desktop OAuth client ID before launching.".to_string())?;
+pub async fn google_sign_in(client_id: String, client_secret: Option<String>) -> Result<Profile,String> {
+    let client_id=client_id.trim().to_string();
+    let prefix=client_id.strip_suffix(".apps.googleusercontent.com").ok_or("Enter a Google Desktop OAuth client ID.")?;
+    if prefix.is_empty() || !prefix.chars().all(|c| c.is_ascii_alphanumeric() || c=='-' || c=='_') {
+        return Err("Enter a valid Google Desktop OAuth client ID.".into());
+    }
     let listener=TcpListener::bind("127.0.0.1:0").map_err(|e|e.to_string())?;
     listener.set_nonblocking(true).map_err(|e|e.to_string())?;
     let redirect=format!("http://127.0.0.1:{}/",listener.local_addr().map_err(|e|e.to_string())?.port());
@@ -48,7 +52,11 @@ pub async fn google_sign_in() -> Result<Profile,String> {
     }).await.map_err(|e|e.to_string())??;
     let client=reqwest::Client::new();
     let mut form=vec![("client_id",client_id),("code",code),("code_verifier",verifier),("redirect_uri",redirect),("grant_type","authorization_code".into())];
-    if let Ok(secret)=std::env::var("OPEN_BROWSER_GOOGLE_CLIENT_SECRET") { form.push(("client_secret",secret)); }
+    if let Some(secret)=client_secret.filter(|s| !s.trim().is_empty()) {
+        form.push(("client_secret",secret));
+    } else if let Ok(secret)=std::env::var("OPEN_BROWSER_GOOGLE_CLIENT_SECRET") {
+        form.push(("client_secret",secret));
+    }
     let token:serde_json::Value=client.post("https://oauth2.googleapis.com/token").form(&form).send().await.map_err(|e|e.to_string())?.error_for_status().map_err(|e|e.to_string())?.json().await.map_err(|e|e.to_string())?;
     let access=token["access_token"].as_str().ok_or("No access token")?;
     let profile:serde_json::Value=client.get("https://openidconnect.googleapis.com/v1/userinfo").bearer_auth(access).send().await.map_err(|e|e.to_string())?.error_for_status().map_err(|e|e.to_string())?.json().await.map_err(|e|e.to_string())?;
