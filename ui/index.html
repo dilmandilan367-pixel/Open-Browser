@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="sidebar">
+<div class="brand"><span class="mark">◈</span><strong>Open Browser</strong></div>
+<div class="section-head">WORKSPACE <button id="new" title="New tab">+</button></div>
+<div id="tabs"></div>
+<div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page">+</button></div>
+<div id="bookmarks"></div>
+<div class="side-bottom"><span class="avatar" id="avatar">O</span><div><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div></div>
+</aside>
+<main>
+<header class="toolbar">
+<div class="nav"><button id="back" title="Back"></button><button id="forward" title="Forward"></button><button id="reload" title="Reload"></button></div>
+<form id="addressForm"><span id="addressIcon"></span><input id="address" aria-label="Search or enter address" placeholder="Search or enter a website name" autocomplete="off" spellcheck="false"><button type="button" id="star" title="Bookmark page"></button></form>
+<button id="signin" class="signin"><span class="google">G</span> <span id="signinText">Sign in</span></button>
+</header>
+<div id="viewport">
+<div id="home" class="home">
+<div class="intro"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>New tab</h1><p>Your space to explore.</p></div>
+<div class="landscape"><div class="art"></div><div class="art-label"><span>OPEN COLLECTION</span><b>Coastal dusk</b></div><div class="art-index">01 / 01</div></div>
+<div class="quick-head"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
+<div class="quick" id="quick"></div>
+<div class="hint"><span>⌘ / Ctrl + L</span> Focus the address bar <i>·</i> <span>⌘ / Ctrl + T</span> New tab</div>
+</div>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
