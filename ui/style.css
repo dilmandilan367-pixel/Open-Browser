@@ -178,3 +178,11 @@ legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 8px 0 0}
 @media(max-width:760px){.sidebar{width:150px;padding:15px 7px}.brand{font-size:13px;padding:0 2px 23px}.signin{padding:7px}.home,.results{padding:22px 17px}.hint,.quick-head span{display:none}}
 
 .site-icon img{background:#e9eff3;border-radius:4px;padding:1px}
+
+#viewport.search-mode{overflow:hidden}
+.results{max-width:none;height:100%;padding:0;display:flex;flex-direction:column;animation:none}
+.result-wave{height:clamp(105px,16vh,165px);flex:none;border-radius:0;box-shadow:none}
+.results>.result-head{margin:0;padding:7px 20px;min-height:42px;border-bottom:1px solid var(--line);background:var(--chrome);flex:none}
+.results>.result-head h2{font-size:14px;letter-spacing:-.2px}
+#searchWebSlot{flex:1;min-height:0;position:relative;overflow:auto;background:var(--surface)}
+#searchFallback{margin:20px;max-width:480px}

@@ -29,7 +29,13 @@
     </section>
     <section id="results" class="results" hidden>
       <div class="wave-panel result-wave"><div class="wave-art" data-wave="results"></div><div class="result-heading"><span>DUCKDUCKGO SEARCH</span><h1 id="resultQuery"></h1></div></div>
-      <div class="result-body"><div class="result-head"><h2>Search results</h2><button id="ddgDirect">Open on DuckDuckGo ↗</button></div><div id="resultList" aria-live="polite"></div></div>
+      <div class="result-head"><h2>Search results</h2><button id="ddgDirect">Open in system browser ↗</button></div>
+      <div id="searchWebSlot">
+        <div id="searchFallback" class="search-status" hidden>
+          <p id="searchErrorText"></p>
+          <div class="search-actions"><button id="searchRetry">Retry</button><button id="searchExternal">Open in system browser ↗</button></div>
+        </div>
+      </div>
     </section>
     <section id="pageError" class="page-error" hidden><h2>Couldn’t open this page</h2><p id="pageErrorText"></p><div><button id="pageRetry">Try again</button><button id="pageExternal">Open in system browser ↗</button></div></section>
   </div>

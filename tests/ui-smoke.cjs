@@ -26,7 +26,6 @@ function createHarness(source){
  const window={__TAURI__:{core:{invoke:async(cmd,args)=>{
   calls.push({cmd,args});
   if(cmd==='show_page'&&failPage)throw Error('View failed');
-  if(cmd==='search_web')return [{title:'Cats',url:'https://example.org/cats',snippet:'A result'}];
   return null
  }},event:{listen:(name,fn)=>{listeners.set(name,fn);return Promise.resolve(()=>{})}}}};
  class ResizeObserver{observe(){}}
@@ -39,13 +38,12 @@ function createHarness(source){
 async function run(source){
  let h=createHarness(source),a=h.api;
  assert.equal(a.entry().kind,'home');
- a.navigate('cats playing piano');await a.flush();await Promise.resolve();
- assert.equal(a.entry().kind,'search');assert.equal(a.entry().status,'done');
- assert.equal(a.entry().results[0].title,'Cats');
- assert(h.calls.some(c=>c.cmd==='search_web'&&c.args.query==='cats playing piano'));
- a.goPage('https://www.youtube.com/');await a.flush();
- assert.equal(a.entry().kind,'page');
- assert(h.calls.some(c=>c.cmd==='show_page'&&c.args.url==='https://www.youtube.com/'&&c.args.navigate));
+ a.navigate('cats playing piano');await a.flush();
+ assert.equal(a.entry().kind,'search');
+ assert(h.calls.some(c=>c.cmd==='show_page'&&c.args.url==='https://duckduckgo.com/?q=cats%20playing%20piano'&&c.args.navigate));
+ h.listeners.get('page-url')({payload:{label:'page-1',url:'https://example.org/cats'}});
+ assert.equal(a.entry().kind,'page');assert.equal(a.entry().url,'https://example.org/cats');
+ assert(h.calls.some(c=>c.cmd==='resize_page'));
  a.move(-1);await a.flush();assert.equal(a.entry().kind,'search');
  a.move(1);await a.flush();assert.equal(a.entry().kind,'page');
  await a.openDialog('settings');assert(h.document.getElementById('settingsDialog').open);
@@ -55,10 +53,8 @@ async function run(source){
  assert.equal(JSON.parse(h.storage.get('browserPreferences')).theme,'ocean');
  a.newTab();await a.flush();assert.equal(a.entry().kind,'home');
  a.switchTab(1);await a.flush();assert.equal(a.entry().kind,'page');
- h.listeners.get('page-url')({payload:{label:'page-1',url:'https://www.youtube.com/watch?v=123'}});
- assert.equal(a.entry().url,'https://www.youtube.com/watch?v=123');
  assert.equal(a.validUrl('javascript:alert(1)'),null);
- h.fail();a.goPage('https://example.com/');await a.flush();
+ h.fail();a.goPage('https://www.youtube.com/');await a.flush();
  assert.match(a.entry().error,/View failed/);
 }
 

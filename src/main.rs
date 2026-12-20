@@ -93,10 +93,9 @@ fn open_external(url:String) -> Result<(),String> {
 }
 mod auth;
 mod site_icon;
-mod search;
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![show_page,hide_page,close_page,resize_page,reload_page,
-            open_external,auth::google_sign_in,site_icon::site_icon,search::search_web])
+            open_external,auth::google_sign_in,site_icon::site_icon])
         .run(tauri::generate_context!()).expect("error running Open Browser");
 }

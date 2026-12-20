@@ -101,28 +101,39 @@ function renderChrome(){
  $('back').disabled=t.index===0;$('forward').disabled=t.index>=t.entries.length-1;$('reload').disabled=e.kind==='home';
  $('star').classList.toggle('selected',e.kind==='page'&&saved.some(b=>b.url===e.url));$('star').disabled=e.kind!=='page';
  $('openExternal').disabled=e.kind==='home';
- document.querySelector('.toolbar').classList.toggle('loading',e.kind==='search'?e.status==='loading':!!t.loading)
+ document.querySelector('.toolbar').classList.toggle('loading',!!t.loading)
 }
 function renderView(){
- let e=entry();$('home').hidden=e.kind!=='home';$('results').hidden=e.kind!=='search';$('pageError').hidden=e.kind!=='page'||!e.error;
- if(e.kind==='search')renderResults(e);
+ let e=entry(),search=e.kind==='search';
+ $('home').hidden=e.kind!=='home';$('results').hidden=!search;$('pageError').hidden=e.kind!=='page'||!e.error;
+ $('viewport').classList.toggle('search-mode',search);
+ if(search){
+  $('resultQuery').textContent=e.query;
+  $('searchFallback').hidden=!e.error;
+  if(e.error)$('searchErrorText').textContent=e.error
+ }
  if(e.kind==='page'&&e.error)$('pageErrorText').textContent=e.error;
  $('viewport').scrollTop=0
 }
 function render(){renderChrome();renderView()}
-function bounds(){let r=$('viewport').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}
+function bounds(e=entry()){
+ let r=$(e.kind==='search'?'searchWebSlot':'viewport').getBoundingClientRect();
+ return {x:r.x,y:r.y,w:r.width,h:r.height}
+}
 function display(navigate=false){
  let t=tab(),e=entry(t);render();
  chain=chain.catch(()=>{}).then(async()=>{
   if(overlay||active!==t.id||entry(t)!==e)return;
   try{
-   if(e.kind==='page'){
+   if(e.kind==='page'||e.kind==='search'){
     if(navigate){t.pendingUntil=Date.now()+1800;startLoading(t)}
-    await invoke('show_page',{tabId:t.id,url:e.url,navigate,...bounds()})
+    await invoke('show_page',{tabId:t.id,url:e.kind==='search'?searchUrl(e.query):e.url,navigate,...bounds(e)})
    }else await invoke('hide_page')
   }catch(err){
-   if(e.kind==='page'){e.error=String(err);stopLoading(t);if(active===t.id&&entry(t)===e)render()}
-   else toast(String(err))
+   if(e.kind==='page'||e.kind==='search'){
+    e.error='Could not open the page. Retry or open it in your system browser. '+String(err);
+    stopLoading(t);if(active===t.id&&entry(t)===e)render()
+   }else toast(String(err))
   }
  });
  return chain
@@ -145,7 +156,7 @@ function closeTab(id){
 }
 function push(e){
  let t=tab();t.entries.splice(t.index+1);t.entries.push(e);t.index=t.entries.length-1;
- stopLoading(t);display(e.kind==='page')
+ stopLoading(t);display(e.kind!=='home')
 }
 function validUrl(s){
  try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}
@@ -163,53 +174,25 @@ function navigate(input){
  let u=!/\s/.test(s)&&(explicit||local||domain)?validUrl(explicit?s:(local?'http://':'https://')+s):null;
  $('address').blur();
  if(u){goPage(u);return}
- let q=Array.from(s).slice(0,300).join(''),e={kind:'search',query:q,status:'loading',results:[]};push(e);runSearch(e)
-}
-async function runSearch(e){
- e.status='loading';e.error='';
- if(entry()===e){renderResults(e);renderChrome()}
- try{e.results=await invoke('search_web',{query:e.query});e.status='done'}
- catch(err){e.status='error';e.error=String(err)}
- if(entry()===e){renderResults(e);renderChrome()}
-}
-function renderResults(e){
- $('resultQuery').textContent=e.query;
- let list=$('resultList');list.replaceChildren();
- if(e.status==='loading'){
-  let status=document.createElement('div');status.className='search-status';status.textContent='Searching DuckDuckGo…';list.append(status);
-  for(let i=0;i<3;i++){let sk=document.createElement('div');sk.className='skeleton';list.append(sk)}return
- }
- if(e.status==='error'){
-  let box=document.createElement('div');box.className='search-status';box.textContent=e.error||'Search unavailable.';
-  let actions=document.createElement('div');actions.className='search-actions';
-  let retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>runSearch(e);
-  let direct=document.createElement('button');direct.textContent='Open DuckDuckGo';direct.onclick=()=>goPage(searchUrl(e.query));
-  actions.append(retry,direct);box.append(actions);list.append(box);return
- }
- for(const r of e.results){
-  let url=validUrl(r.url);if(!url)continue;
-  let card=document.createElement('article');card.className='result-card';
-  let host=document.createElement('div');host.className='result-url';host.textContent=new URL(url).hostname;
-  let link=document.createElement('a');link.href=url;link.textContent=r.title;
-  link.onclick=ev=>{ev.preventDefault();goPage(url,ev.ctrlKey||ev.metaKey||ev.shiftKey)};
-  let p=document.createElement('p');p.textContent=r.snippet;card.append(host,link,p);list.append(card)
- }
+ let q=Array.from(s).slice(0,300).join('');push({kind:'search',query:q})
 }
 function move(delta){
  let t=tab(),i=t.index+delta;if(i<0||i>=t.entries.length)return;
- t.index=i;stopLoading(t);let e=entry(t);display(e.kind==='page')
+ t.index=i;stopLoading(t);let e=entry(t);display(e.kind!=='home')
 }
 function currentExternal(){let e=entry();return e.kind==='page'?e.url:e.kind==='search'?searchUrl(e.query):null}
 function openExternal(){let url=currentExternal();if(url)invoke('open_external',{url}).catch(e=>toast(String(e)))}
 $('addressForm').onsubmit=ev=>{ev.preventDefault();navigate($('address').value)};
 $('homeSearch').onsubmit=ev=>{ev.preventDefault();let q=$('homeQuery').value;$('homeQuery').value='';navigate(q)};
 $('new').onclick=()=>newTab();$('back').onclick=()=>move(-1);$('forward').onclick=()=>move(1);
-$('reload').onclick=()=>{let e=entry();if(e.kind==='search')runSearch(e);else if(e.kind==='page'){
- if(e.error){delete e.error;display(true)}else{startLoading(tab());renderChrome();invoke('reload_page',{tabId:active}).catch(err=>{stopLoading(tab());toast(String(err));renderChrome()})}
-}};
-$('openExternal').onclick=$('pageExternal').onclick=openExternal;
-$('pageRetry').onclick=()=>{delete entry().error;display(true)};
-$('ddgDirect').onclick=()=>{let e=entry();if(e.kind==='search')goPage(searchUrl(e.query))};
+$('reload').onclick=()=>{
+ let e=entry();if(e.kind==='home')return;
+ if(e.error){delete e.error;display(true);return}
+ startLoading(tab());renderChrome();
+ invoke('reload_page',{tabId:active}).catch(err=>{stopLoading(tab());toast(String(err));renderChrome()})
+};
+$('openExternal').onclick=$('pageExternal').onclick=$('ddgDirect').onclick=$('searchExternal').onclick=openExternal;
+$('pageRetry').onclick=$('searchRetry').onclick=()=>{delete entry().error;display(true)};
 function bookmark(){
  let e=entry();if(e.kind!=='page'){toast('Open a page to bookmark it.');return}
  let i=saved.findIndex(b=>b.url===e.url);
@@ -262,7 +245,22 @@ document.addEventListener('keydown',ev=>{
  if(k===','){ev.preventDefault();openDialog('settings')}
 });
 window.__TAURI__.event.listen('page-url',ev=>{
- let t=labelTab(ev.payload.label);if(!t)return;let e=entry(t),url=validUrl(ev.payload.url);if(e.kind!=='page'||!url)return;
+ let t=labelTab(ev.payload.label);if(!t)return;let e=entry(t),url=validUrl(ev.payload.url);if(!url)return;
+ if(e.kind==='search'){
+  let u=new URL(url),ddg=u.hostname==='duckduckgo.com'||u.hostname.endsWith('.duckduckgo.com');
+  if(ddg){
+   let q=u.searchParams.get('q');if(q&&q!==e.query)e.query=q;
+   if(t.id===active){renderChrome();renderView()}return
+  }
+  // A result has opened in the existing native view. Expand it to the full viewport.
+  t.entries.splice(t.index+1);t.entries.push(pageEntry(url));t.index=t.entries.length-1;t.pendingUntil=0;
+  if(t.id===active){
+   render();
+   invoke('resize_page',{tabId:t.id,...bounds()}).catch(err=>toast(String(err)))
+  }
+  return
+ }
+ if(e.kind!=='page')return;
  if(e.url!==url){
   if(Date.now()<t.pendingUntil){e.url=url;e.title=new URL(url).hostname.replace(/^www\./,'')}
   else{t.entries.splice(t.index+1);t.entries.push(pageEntry(url));t.index=t.entries.length-1}
@@ -279,6 +277,6 @@ window.__TAURI__.event.listen('page-load',ev=>{
 });
 window.__TAURI__.event.listen('open-tab',ev=>{if(labelTab(ev.payload.label)&&!overlay)goPage(ev.payload.url,true)});
 let resizeTimer;new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
- if(entry().kind==='page'&&!overlay)invoke('resize_page',{tabId:active,...bounds()}).catch(()=>{})
+ if(entry().kind!=='home'&&!entry().error&&!overlay)invoke('resize_page',{tabId:active,...bounds()}).catch(()=>{})
 },60)}).observe($('viewport'));
 render();

@@ -8,7 +8,7 @@ Install Rust, the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisit
 
 ## Search and icons
 
-Searches from the address bar and new-tab page use DuckDuckGo. Results appear in the browser workspace. If DuckDuckGo blocks or cannot serve the HTML results, retry or open DuckDuckGo directly. Common site marks are bundled locally from [Simple Icons](https://simpleicons.org/) (CC0 project license, subject to brand trademark rights). Other sites use their conventional favicon when a public address and a supported image are available. Requests are limited in size and do not follow redirects.
+Searches from the address bar and new-tab page use DuckDuckGo. The main DuckDuckGo results page opens beneath the browser’s wave header. Use the toolbar to open the search in your system browser if needed. Common site marks are bundled locally from [Simple Icons](https://simpleicons.org/) (CC0 project license, subject to brand trademark rights). Other sites use their conventional favicon when a public address and a supported image are available. Requests are limited in size and do not follow redirects.
 
 ## Google sign-in
 
@@ -30,4 +30,4 @@ For local packaging, install the Tauri CLI and run `cargo tauri build` on the ta
 
 ## Checks
 
-Run `node tests/ui-smoke.cjs` and `cargo test` to check navigation, settings, and search parsing. DuckDuckGo may rate-limit or block automated HTML requests. The browser offers a direct DuckDuckGo fallback when results are unavailable.
+Run `node tests/ui-smoke.cjs` and `cargo test` to check navigation and settings. Search results are served by DuckDuckGo in the platform webview.

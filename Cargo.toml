@@ -16,5 +16,3 @@ rand = "0.8"
 sha2 = "0.10"
 base64 = "0.22"
 webbrowser = "1"
-
-scraper = "0.25"
