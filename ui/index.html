@@ -1,30 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en" data-theme="system" data-motion="on" data-waves="on">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <aside class="sidebar">
-<div class="brand"><img class="mark" src="logo.svg" alt=""><strong>Open Browser</strong></div>
-<div class="section-head">WORKSPACE <button id="new" title="New tab">+</button></div>
-<div id="tabs"></div>
-<div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page">+</button></div>
-<div id="bookmarks"></div>
-<div class="side-bottom"><span class="avatar" id="avatar">O</span><div><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div></div>
+  <div class="brand"><img src="logo.svg" alt=""><strong>Open Browser</strong></div>
+  <div class="section-head">WORKSPACE <button id="new" title="New tab" aria-label="New tab"></button></div>
+  <div id="tabs" class="side-list"></div>
+  <div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page" aria-label="Bookmark this page"></button></div>
+  <div id="bookmarks" class="side-list"></div>
+  <div class="side-bottom"><span class="avatar" id="avatar">O</span><div class="profile"><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div><button id="settings" title="Settings" aria-label="Settings"></button></div>
 </aside>
 <main>
-<header class="toolbar">
-<div class="nav"><button id="back" title="Back"></button><button id="forward" title="Forward"></button><button id="reload" title="Reload"></button></div>
-<form id="addressForm"><span id="addressIcon"></span><input id="address" aria-label="Search or enter address" placeholder="Search or enter a website name" autocomplete="off" spellcheck="false"><button type="button" id="star" title="Bookmark page"></button></form>
-<button id="signin" class="signin"><img class="google" src="icons/google.svg" alt=""> <span id="signinText">Sign in</span></button>
-</header>
-<div id="viewport">
-<div id="home" class="home">
-<div class="intro"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>New tab</h1><p>Your space to explore.</p></div>
-<form id="homeSearch" class="home-search"><span id="homeSearchIcon"></span><input id="homeQuery" aria-label="Search DuckDuckGo" placeholder="Search with DuckDuckGo or enter a URL" autocomplete="off"><button type="submit" aria-label="Search">Search <span>↗</span></button></form>
-<div class="landscape"><div class="art"></div><div class="art-label"><span>OPEN COLLECTION</span><b>Coastal dusk</b></div><div class="art-index">01 / 01</div></div>
-<div class="quick-head"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
-<div class="quick" id="quick"></div>
-<div class="hint"><span>⌘ / Ctrl + L</span> Focus the address bar <i>·</i> <span>⌘ / Ctrl + T</span> New tab</div>
-</div>
-</div>
+  <header class="toolbar">
+    <div class="nav"><button id="back" title="Back" aria-label="Back"></button><button id="forward" title="Forward" aria-label="Forward"></button><button id="reload" title="Reload" aria-label="Reload"></button></div>
+    <form id="addressForm"><span id="addressIcon"></span><input id="address" aria-label="Search or enter address" placeholder="Search DuckDuckGo or enter an address" autocomplete="off" spellcheck="false"><button type="button" id="star" title="Bookmark page" aria-label="Bookmark page"></button></form>
+    <button id="openExternal" class="tool-button" title="Open in system browser" aria-label="Open in system browser"></button>
+    <button id="signin" class="signin"><img src="icons/google.svg" alt=""><span id="signinText">Sign in</span></button>
+    <div id="loadBar" aria-hidden="true"></div>
+  </header>
+  <div id="viewport">
+    <section id="home" class="home">
+      <div class="intro"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>New tab</h1><p>Your space to explore.</p></div>
+      <form id="homeSearch" class="home-search"><span id="homeSearchIcon"></span><input id="homeQuery" aria-label="Search DuckDuckGo" placeholder="Search with DuckDuckGo or enter a URL" autocomplete="off"><button type="submit">Search <span>↗</span></button></form>
+      <div class="wave-panel home-wave"><div class="wave-art" data-wave="home"></div><div class="wave-caption"><span>OPEN COLLECTION</span><b>Ocean waves</b></div></div>
+      <div class="quick-head"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
+      <div class="quick" id="quick"></div>
+      <div class="hint"><span>⌘ / Ctrl + L</span> Address bar <i>·</i> <span>⌘ / Ctrl + T</span> New tab <i>·</i> <span>⌘ / Ctrl + ,</span> Settings</div>
+    </section>
+    <section id="results" class="results" hidden>
+      <div class="wave-panel result-wave"><div class="wave-art" data-wave="results"></div><div class="result-heading"><span>DUCKDUCKGO SEARCH</span><h1 id="resultQuery"></h1></div></div>
+      <div class="result-body"><div class="result-head"><h2>Search results</h2><button id="ddgDirect">Open on DuckDuckGo ↗</button></div><div id="resultList" aria-live="polite"></div></div>
+    </section>
+    <section id="pageError" class="page-error" hidden><h2>Couldn’t open this page</h2><p id="pageErrorText"></p><div><button id="pageRetry">Try again</button><button id="pageExternal">Open in system browser ↗</button></div></section>
+  </div>
 </main>
 <dialog id="authDialog" aria-labelledby="authTitle">
 <form id="authForm">
@@ -38,5 +46,18 @@
 <div id="authError" role="alert"></div>
 <div class="dialog-actions"><button type="button" id="authCancel">Cancel</button><button type="submit" id="authSubmit">Continue with Google</button></div>
 </form></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <form id="settingsForm">
+    <div class="dialog-top"><span id="settingsIcon" class="dialog-icon"></span><button type="button" id="settingsClose" aria-label="Close settings">×</button></div>
+    <h2 id="settingsTitle">Settings</h2><p>Personalize your browser workspace.</p>
+    <fieldset><legend>Appearance</legend><div id="themeChoices" class="theme-choices"></div></fieldset>
+    <fieldset><legend>Motion</legend>
+      <label class="setting-row"><span><b>Interface animations</b><small>Smooth transitions in the browser shell</small></span><input id="motionSetting" type="checkbox"></label>
+      <label class="setting-row"><span><b>Wave artwork</b><small>Show wave backgrounds</small></span><input id="wavesSetting" type="checkbox"></label>
+    </fieldset>
+    <div class="dialog-actions"><button type="button" id="settingsReset">Reset</button><button type="button" id="settingsDone">Done</button></div>
+  </form>
+</dialog>
 <div id="toast" role="status"></div>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+</body></html>

@@ -1,4 +1,4 @@
-name: Rust check
+name: Rust and UI checks
 on: [push, pull_request]
 jobs:
   check:
@@ -6,4 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/ui-smoke.cjs
+      - run: cargo test
