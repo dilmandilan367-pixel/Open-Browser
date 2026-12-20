@@ -1,0 +1,38 @@
+name: Desktop installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'ui/**'
+      - 'installer/**'
+      - 'tauri*.json'
+      - 'Cargo.toml'
+      - '.github/workflows/installers.yml'
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundle: nsis
+            files: target/release/bundle/nsis/*.exe
+          - os: macos-14
+            bundle: dmg
+            files: target/release/bundle/dmg/*.dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+      - name: Build installer
+        run: cargo tauri build --bundles ${{ matrix.bundle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Open-Browser-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error

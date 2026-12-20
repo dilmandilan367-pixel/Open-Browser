@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "sidebarImage": "installer/assets/sidebar.bmp",
+        "headerImage": "installer/assets/header.bmp",
+        "installerIcon": "installer/assets/icon.ico",
+        "uninstallerIcon": "installer/assets/icon.ico"
+      }
+    }
+  }
+}

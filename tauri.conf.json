@@ -3,11 +3,32 @@
   "productName": "Open Browser",
   "version": "0.1.0",
   "identifier": "dev.openbrowser.desktop",
-  "build": { "frontendDist": "ui" },
+  "build": {
+    "frontendDist": "ui"
+  },
   "app": {
     "withGlobalTauri": true,
-    "windows": [{ "label": "main", "title": "Open Browser", "width": 1280, "height": 820, "minWidth": 820, "minHeight": 560 }],
-    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+    "windows": [
+      {
+        "label": "main",
+        "title": "Open Browser",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 820,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
   },
-  "bundle": { "active": false }
+  "bundle": {
+    "active": true,
+    "icon": [
+      "installer/assets/icon-32.png",
+      "installer/assets/icon-128.png",
+      "installer/assets/icon.ico",
+      "installer/assets/icon.icns"
+    ]
+  }
 }
