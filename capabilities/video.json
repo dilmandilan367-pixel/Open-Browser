@@ -1,0 +1,16 @@
+{
+  "identifier": "video-fullscreen",
+  "local": false,
+  "webviews": [
+    "page-*"
+  ],
+  "remote": {
+    "urls": [
+      "https://*",
+      "http://*"
+    ]
+  },
+  "permissions": [
+    "allow-video-fullscreen"
+  ]
+}

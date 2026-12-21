@@ -80,7 +80,11 @@ function siteIcon(url){
 }
 function persist(){try{localStorage.setItem('bookmarks',JSON.stringify(saved))}catch{}}
 function titleOf(e){return e.kind==='home'?'New tab':e.kind==='search'?e.query:(e.title||new URL(e.url).hostname.replace(/^www\./,''))}
+let chromeSignature='',addressIconKey='';
 function renderChrome(){
+ let signature=JSON.stringify([active,tabs.map(t=>[t.id,titleOf(entry(t)),entry(t).kind,entry(t).url]),saved]);
+ if(signature!==chromeSignature){
+ chromeSignature=signature;
  $('tabs').replaceChildren();
  for(const t of tabs){
   let e=entry(t),row=document.createElement('div');row.className='tab'+(t.id===active?' active':'')+(t.fresh?' enter':'');t.fresh=false;row.tabIndex=0;
@@ -95,9 +99,14 @@ function renderChrome(){
   let label=document.createElement('span');label.className='label';label.textContent=b.name;row.append(label);
   row.onclick=()=>goPage(b.url);row.oncontextmenu=ev=>{ev.preventDefault();saved=saved.filter(x=>x.url!==b.url);persist();renderChrome()};row.title='Open bookmark · Right-click to remove';$('bookmarks').append(row)
  }
+ }
  let t=tab(),e=entry();
  if(document.activeElement!==$('address'))$('address').value=e.kind==='page'?e.url:e.kind==='search'?e.query:'';
- $('addressIcon').replaceChildren(e.kind==='page'?siteIcon(e.url):(()=>{let n=document.createElement('span');n.innerHTML=icon('search');return n})());
+ let iconKey=e.kind==='page'?e.url:'search';
+ if(iconKey!==addressIconKey){
+  addressIconKey=iconKey;
+  $('addressIcon').replaceChildren(e.kind==='page'?siteIcon(e.url):(()=>{let n=document.createElement('span');n.innerHTML=icon('search');return n})())
+ }
  $('back').disabled=t.index===0;$('forward').disabled=t.index>=t.entries.length-1;$('reload').disabled=e.kind==='home';
  $('star').classList.toggle('selected',e.kind==='page'&&saved.some(b=>b.url===e.url));$('star').disabled=e.kind!=='page';
  $('openExternal').disabled=e.kind==='home';
@@ -231,12 +240,15 @@ $('authForm').onsubmit=async ev=>{
  try{
   let p=await invoke('google_sign_in',{clientId,clientSecret:clientSecret||null});secretMemory=clientSecret;
   if($('rememberId').checked)localStorage.setItem('googleClientId',clientId);else localStorage.removeItem('googleClientId');
-  $('profileName').textContent=p.name;$('profileEmail').textContent=p.email;$('avatar').textContent=(p.name[0]||'G').toUpperCase();
+  $('profileName').textContent=p.name;$('profileEmail').textContent=p.email;profileInitial=(p.name[0]||'G').toUpperCase();renderAvatar();
   $('signinText').textContent=p.name.split(' ')[0];busy=false;$('authDialog').close();toast('Google profile connected')
  }catch(err){$('authError').textContent=String(err)}
  finally{busy=false;$('authSubmit').disabled=false;$('authSubmit').textContent='Continue with Google';$('authClose').disabled=$('authCancel').disabled=false}
 };
 document.addEventListener('keydown',ev=>{
+ if((ev.ctrlKey||ev.metaKey)&&ev.shiftKey&&ev.code==='Digit0'){
+  ev.preventDefault();resetCustomCss();toast('Custom CSS reset');return
+ }
  if(overlay||!(ev.ctrlKey||ev.metaKey))return;
  let k=ev.key.toLowerCase();
  if(k==='l'){ev.preventDefault();$('address').focus();$('address').select()}
@@ -280,3 +292,82 @@ let resizeTimer;new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=se
  if(entry().kind!=='home'&&!entry().error&&!overlay)invoke('resize_page',{tabId:active,...bounds()}).catch(()=>{})
 },60)}).observe($('viewport'));
 render();
+
+// Window controls are handled by the local Rust shell.
+for(const [id,action] of [['winClose','close'],['winMin','minimize'],['winMax','maximize']]){
+ $(id).onclick=()=>invoke('window_action',{action}).catch(err=>toast(String(err)))
+}
+let profileInitial='O',picture='';
+try{let p=localStorage.getItem('profilePicture')||'';if(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<180000)picture=p}catch{}
+function renderAvatar(){
+ for(const id of ['avatar','profilePreview']){
+  let el=$(id);
+  if(picture){let img=document.createElement('img');img.alt='';img.src=picture;el.replaceChildren(img)}
+  else el.textContent=profileInitial
+ }
+ $('removePicture').disabled=!picture
+}
+$('avatar').onclick=()=>{selectSettings('appearance');openDialog('settings')};
+$('pictureFile').onchange=async ev=>{
+ let file=ev.target.files?.[0];ev.target.value='';if(!file)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024){toast('Choose a PNG, JPEG or WebP under 5 MB.');return}
+ try{
+  let data=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+  let img=await new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=data});
+  if(!img.width||!img.height||img.width*img.height>40000000)throw Error('Image dimensions are too large.');
+  let canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+  let side=Math.min(img.width,img.height);
+  canvas.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);
+  let next=canvas.toDataURL('image/png');localStorage.setItem('profilePicture',next);picture=next;renderAvatar();toast('Profile picture updated')
+ }catch(err){toast('Could not save that picture. Try a smaller image.')}
+};
+$('removePicture').onclick=()=>{picture='';localStorage.removeItem('profilePicture');renderAvatar();toast('Profile picture removed')};
+renderAvatar();
+
+function selectSettings(name){
+ for(const n of ['appearance','css']){
+  $(n+'Panel').hidden=n!==name;$(n+'Tab').setAttribute('aria-selected',String(n===name))
+ }
+}
+$('appearanceTab').onclick=()=>selectSettings('appearance');
+$('cssTab').onclick=()=>selectSettings('css');
+selectSettings('appearance');
+let savedCss='',previewCss=null,previewTimer=0,previewDeadline=0;
+function validCss(css){
+ if(css.length>30000||/@import|@font-face|@namespace|url\s*\(|(?:-webkit-)?image-set\s*\(|expression\s*\(/i.test(css))return false;
+ if(!css.trim())return true;
+ try{if(typeof CSSStyleSheet!=='undefined'){let sheet=new CSSStyleSheet();sheet.replaceSync(css);return sheet.cssRules.length>0}}catch{return false}
+ return true
+}
+function setCss(css){$('customTheme').textContent=css}
+try{let value=localStorage.getItem('customCss')||'';if(validCss(value))savedCss=value}catch{}
+setCss(savedCss);$('cssEditor').value=savedCss;
+function endPreview(){
+ clearInterval(previewTimer);previewTimer=0;previewCss=null;$('cssConfirm').hidden=true
+}
+function revertCss(message='Preview reverted.'){
+ if(previewCss===null)return;
+ endPreview();setCss(savedCss);$('cssMessage').textContent=message
+}
+function resetCustomCss(){
+ endPreview();savedCss='';localStorage.removeItem('customCss');setCss('');$('cssEditor').value='';$('cssMessage').textContent='Custom CSS removed.'
+}
+$('cssPreview').onclick=()=>{
+ let css=$('cssEditor').value;
+ if(!validCss(css)){$('cssMessage').textContent='Use valid CSS without imports, external URLs or font faces.';return}
+ endPreview();previewCss=css;setCss(css);previewDeadline=Date.now()+15000;$('cssConfirm').hidden=false;$('cssMessage').textContent='';
+ function tick(){
+  let left=Math.ceil((previewDeadline-Date.now())/1000);
+  if(left<=0){revertCss('Preview expired and was reverted.');return}
+  $('cssCountdown').textContent='Keep these changes? '+left+'s'
+ }
+ tick();previewTimer=setInterval(tick,250)
+};
+$('cssKeep').onclick=()=>{
+ if(previewCss===null)return;
+ try{localStorage.setItem('customCss',previewCss);savedCss=previewCss;endPreview();setCss(savedCss);$('cssMessage').textContent='Custom CSS saved.'}
+ catch{revertCss('Could not save CSS.')}
+};
+$('cssRevert').onclick=()=>revertCss();
+$('cssReset').onclick=resetCustomCss;
+$('settingsDialog').addEventListener('close',()=>{revertCss();$('cssEditor').value=savedCss});

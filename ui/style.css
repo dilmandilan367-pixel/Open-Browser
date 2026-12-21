@@ -186,3 +186,49 @@ legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 8px 0 0}
 .results>.result-head h2{font-size:14px;letter-spacing:-.2px}
 #searchWebSlot{flex:1;min-height:0;position:relative;overflow:auto;background:var(--surface)}
 #searchFallback{margin:20px;max-width:480px}
+
+/* Desktop window and native-style materials */
+:root{--title-h:38px;--side-w:226px}
+body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);grid-template-rows:var(--title-h) minmax(0,1fr)}
+.titlebar{grid-column:1/-1;display:flex;align-items:center;position:relative;background:var(--chrome);border-bottom:1px solid var(--line);user-select:none}
+.traffic{display:flex;align-items:center;gap:8px;padding:0 15px;z-index:1}
+.traffic button{width:13px;height:13px;border-radius:50%;border:1px solid #0002;padding:0;box-shadow:inset 0 1px 1px #ffffff65}
+.traffic button:nth-child(1){background:#f0645b}.traffic button:nth-child(2){background:#eeb94b}.traffic button:nth-child(3){background:#56ba67}
+.traffic button span{font-size:11px;line-height:1;color:#392b25;opacity:0;font-weight:700}
+.traffic:hover button span,.traffic button:focus-visible span{opacity:1}
+.title-drag{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:-.15px}
+.sidebar{width:auto;min-height:0;background:linear-gradient(155deg,var(--side),var(--chrome));padding-top:20px}
+main{min-height:0}
+.toolbar{height:58px;background:linear-gradient(180deg,var(--chrome),var(--bg))}
+.brand{padding-bottom:23px}
+#addressForm,.home-search{box-shadow:0 1px 2px #1833480d,inset 0 1px 0 #ffffff15}
+.tab,.bookmark,.nav button,.tool-button,.signin{transition-duration:.16s}
+.card{box-shadow:0 1px 2px #2034430a}
+.wave-art .wave-back,.wave-art .wave-front{will-change:transform}
+[data-motion="off"] .wave-art *{will-change:auto}
+.avatar{padding:0;overflow:hidden;cursor:pointer}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar:hover{box-shadow:0 0 0 2px var(--focus)}
+#settingsForm{max-height:min(78vh,700px);overflow-y:auto;scrollbar-width:thin}
+.settings-tabs{display:flex;gap:3px;background:var(--chrome);border:1px solid var(--line);border-radius:10px;padding:3px;margin:15px 0 4px}
+.settings-tabs button{flex:1;padding:7px;border-radius:7px;color:var(--muted);font-size:13px}
+.settings-tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #142a4020;font-weight:650}
+.profile-setting{display:flex;gap:12px;align-items:center}
+.profile-setting .avatar{width:43px;height:43px}
+#pictureFile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file-button,#removePicture,.css-actions button:not(.primary),.css-confirm button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--line);background:var(--chrome);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--ink)}
+.file-button:hover,#removePicture:hover,.css-confirm button:hover{background:var(--hover)}
+#pictureFile:focus-visible+.file-button{outline:2px solid var(--focus)}
+.profile-setting small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.css-help{font-size:12px;margin:0 0 9px}
+#cssEditor{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.css-actions,.css-confirm{display:flex;align-items:center;gap:8px;margin-top:9px}
+.css-confirm{padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--chrome);flex-wrap:wrap}
+.css-confirm span{flex:1;color:var(--muted);font-size:12px}
+#cssMessage{font-size:12px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){:root{--side-w:190px}}
+@media(max-width:760px){:root{--side-w:150px}}
+@media(prefers-reduced-motion:reduce){.wave-art .wave-back,.wave-art .wave-front{will-change:auto}}
+
+.profile-setting:focus-within .file-button{outline:2px solid var(--focus);outline-offset:2px}

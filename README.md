@@ -31,3 +31,11 @@ For local packaging, install the Tauri CLI and run `cargo tauri build` on the ta
 ## Checks
 
 Run `node tests/ui-smoke.cjs` and `cargo test` to check navigation and settings. Search results are served by DuckDuckGo in the platform webview.
+
+## Appearance and video
+
+Settings includes System, Light, Dark, Ocean and Dusk themes, a profile picture picker, and a custom CSS editor for the browser interface. CSS previews revert after 15 seconds unless kept. Imports, external URLs and font faces are rejected. Use Ctrl+Shift+0 (or Command+Shift+0) while the shell is focused to reset custom CSS. Website styles remain controlled by the website.
+
+The browser stores the resized profile picture and custom CSS locally. Video fullscreen expands the active webview and window to the screen. Press Escape to leave fullscreen. Behavior depends on the site's fullscreen support and the platform webview.
+
+Run `node tests/ui-smoke.cjs`, `node tests/video-bridge-smoke.cjs` and `cargo test` for the automated checks.

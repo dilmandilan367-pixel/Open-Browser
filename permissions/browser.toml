@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-browser-shell"
+description = "Commands used by the bundled browser interface."
+commands.allow = ["show_page", "hide_page", "close_page", "resize_page", "reload_page", "open_external", "google_sign_in", "site_icon", "window_action"]
+
+[[permission]]
+identifier = "allow-video-fullscreen"
+description = "Allow an active page to enter or leave video fullscreen."
+commands.allow = ["video_fullscreen"]

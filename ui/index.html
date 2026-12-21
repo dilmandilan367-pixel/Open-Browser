@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="system" data-motion="on" data-waves="on">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"><style id="customTheme"></style></head>
 <body>
+<header class="titlebar"><div class="traffic" aria-label="Window controls"><button id="winClose" title="Close window" aria-label="Close window"><span>×</span></button><button id="winMin" title="Minimize window" aria-label="Minimize window"><span>−</span></button><button id="winMax" title="Maximize or restore window" aria-label="Maximize or restore window"><span>+</span></button></div><div class="title-drag" data-tauri-drag-region>Open Browser</div></header>
 <aside class="sidebar">
   <div class="brand"><img src="logo.svg" alt=""><strong>Open Browser</strong></div>
   <div class="section-head">WORKSPACE <button id="new" title="New tab" aria-label="New tab"></button></div>
   <div id="tabs" class="side-list"></div>
   <div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page" aria-label="Bookmark this page"></button></div>
   <div id="bookmarks" class="side-list"></div>
-  <div class="side-bottom"><span class="avatar" id="avatar">O</span><div class="profile"><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div><button id="settings" title="Settings" aria-label="Settings"></button></div>
+  <div class="side-bottom"><button class="avatar" id="avatar" title="Change profile picture" aria-label="Change profile picture">O</button><div class="profile"><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div><button id="settings" title="Settings" aria-label="Settings"></button></div>
 </aside>
 <main>
   <header class="toolbar">
@@ -56,12 +57,31 @@
   <form id="settingsForm">
     <div class="dialog-top"><span id="settingsIcon" class="dialog-icon"></span><button type="button" id="settingsClose" aria-label="Close settings">×</button></div>
     <h2 id="settingsTitle">Settings</h2><p>Personalize your browser workspace.</p>
-    <fieldset><legend>Appearance</legend><div id="themeChoices" class="theme-choices"></div></fieldset>
-    <fieldset><legend>Motion</legend>
-      <label class="setting-row"><span><b>Interface animations</b><small>Smooth transitions in the browser shell</small></span><input id="motionSetting" type="checkbox"></label>
-      <label class="setting-row"><span><b>Wave artwork</b><small>Show wave backgrounds</small></span><input id="wavesSetting" type="checkbox"></label>
-    </fieldset>
-    <div class="dialog-actions"><button type="button" id="settingsReset">Reset</button><button type="button" id="settingsDone">Done</button></div>
+    <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+      <button type="button" id="appearanceTab" role="tab" aria-controls="appearancePanel">Appearance</button>
+      <button type="button" id="cssTab" role="tab" aria-controls="cssPanel">Custom CSS</button>
+    </div>
+    <div id="appearancePanel" role="tabpanel" aria-labelledby="appearanceTab">
+      <fieldset><legend>Theme</legend><div id="themeChoices" class="theme-choices"></div></fieldset>
+      <fieldset><legend>Motion</legend>
+        <label class="setting-row"><span><b>Interface animations</b><small>Smooth transitions and wave motion</small></span><input id="motionSetting" type="checkbox"></label>
+        <label class="setting-row"><span><b>Wave artwork</b><small>Show wave backgrounds</small></span><input id="wavesSetting" type="checkbox"></label>
+      </fieldset>
+      <fieldset><legend>Profile picture</legend>
+        <div class="profile-setting"><span id="profilePreview" class="avatar">O</span><div><label class="file-button" for="pictureFile">Choose picture</label><input id="pictureFile" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="removePicture">Remove</button><small>PNG, JPEG or WebP, up to 5 MB</small></div></div>
+      </fieldset>
+    </div>
+    <div id="cssPanel" role="tabpanel" aria-labelledby="cssTab" hidden>
+      <fieldset><legend>Browser stylesheet</legend>
+        <p class="css-help">Style the browser interface with CSS. Website pages keep their own styles.</p>
+        <label for="cssEditor" class="sr-only">Custom CSS</label>
+        <textarea id="cssEditor" spellcheck="false" maxlength="30000" placeholder=":root[data-theme] {&#10;  --accent: #5685aa;&#10;  --wave-top: #315574;&#10;}"></textarea>
+        <div class="css-actions"><button type="button" id="cssPreview" class="primary">Preview CSS</button><button type="button" id="cssReset">Reset CSS</button></div>
+        <div id="cssConfirm" class="css-confirm" hidden><span id="cssCountdown"></span><button type="button" id="cssKeep">Keep</button><button type="button" id="cssRevert">Revert</button></div>
+        <div id="cssMessage" role="status"></div>
+      </fieldset>
+    </div>
+    <div class="dialog-actions"><button type="button" id="settingsReset">Reset appearance</button><button type="button" id="settingsDone">Done</button></div>
   </form>
 </dialog>
 <div id="toast" role="status"></div>

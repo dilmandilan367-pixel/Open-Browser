@@ -10,4 +10,5 @@ jobs:
         with:
           node-version: 22
       - run: node tests/ui-smoke.cjs
+      - run: node tests/video-bridge-smoke.cjs
       - run: cargo test

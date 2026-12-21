@@ -51,6 +51,12 @@ async function run(source){
  assert(h.calls.some(c=>c.cmd==='show_page'&&c.args.navigate===false));
  a.prefs.theme='ocean';a.applyPrefs();assert.equal(h.document.documentElement.dataset.theme,'ocean');
  assert.equal(JSON.parse(h.storage.get('browserPreferences')).theme,'ocean');
+ let el=id=>h.document.getElementById(id);
+ el('cssEditor').value=':root { --accent: #5685aa; }';
+ el('cssPreview').onclick();assert.equal(el('customTheme').textContent,el('cssEditor').value);
+ el('cssKeep').onclick();assert.equal(h.storage.get('customCss'),el('cssEditor').value);
+ el('cssReset').onclick();assert.equal(h.storage.get('customCss'),undefined);
+ el('winMin').onclick();assert(h.calls.some(c=>c.cmd==='window_action'&&c.args.action==='minimize'));
  a.newTab();await a.flush();assert.equal(a.entry().kind,'home');
  a.switchTab(1);await a.flush();assert.equal(a.entry().kind,'page');
  assert.equal(a.validUrl('javascript:alert(1)'),null);
