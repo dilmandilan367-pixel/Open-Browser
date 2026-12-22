@@ -15,19 +15,28 @@ const paths={
 const icon=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[k]+'</svg>';
 for(const k of ['back','forward','reload','star','settings'])$(k).innerHTML=icon(k);
 $('new').innerHTML=$('addBookmark').innerHTML=icon('plus');
+$('bookmarksButton').innerHTML=icon('bookmark');$('bookmarksIcon').innerHTML=icon('bookmark');
 $('openExternal').innerHTML=icon('external');$('settingsIcon').innerHTML=icon('settings');
 $('homeSearchIcon').innerHTML=icon('search');
-for(const el of document.querySelectorAll('[data-wave]')){
- let id=el.dataset.wave;
- el.innerHTML='<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
- '<defs><linearGradient id="sky-'+id+'" x2="0" y2="1"><stop stop-color="var(--wave-top)"/><stop offset="1" stop-color="var(--wave-mid)"/></linearGradient>'+
- '<pattern id="grid-'+id+'" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--wave-line)" opacity=".28"/></pattern></defs>'+
- '<path d="M0 0h1200v220H0z" fill="url(#sky-'+id+')"/><path d="M0 0h1200v220H0z" fill="url(#grid-'+id+')"/>'+
- '<g class="wave-back"><path d="M-80 130C90 32 213 54 370 107S650 172 828 86 1090 39 1280 112V240H-80Z" fill="var(--wave-back)"/>'+
- '<path d="M-80 145C90 47 213 69 370 122S650 187 828 101 1090 54 1280 127M-80 156C90 58 213 80 370 133S650 198 828 112 1090 65 1280 138" fill="none" stroke="var(--wave-line)" stroke-opacity=".45" stroke-width="1.2"/></g>'+
- '<g class="wave-front"><path d="M-80 158C100 104 223 131 386 167S658 190 833 131 1110 105 1280 156V240H-80Z" fill="var(--wave-front)"/>'+
- '<path d="M-80 171C100 117 223 144 386 180S658 203 833 144 1110 118 1280 169M-80 183C100 129 223 156 386 192S658 215 833 156 1110 130 1280 181" fill="none" stroke="var(--wave-line)" stroke-opacity=".35" stroke-width="1.2"/></g></svg>'
-}
+// Static vector layers are moved by CSS transforms. No animation frame loop is needed.
+$('ambientArt').innerHTML='<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+ '<defs><linearGradient id="ambientBase" x2=".15" y2="1"><stop stop-color="var(--ambient-a)"/><stop offset=".55" stop-color="var(--ambient-b)"/><stop offset="1" stop-color="var(--ambient-c)"/></linearGradient>'+
+ '<linearGradient id="ambientRibbon" x2=".2" y2="1"><stop stop-color="var(--ambient-light)" stop-opacity=".7"/><stop offset="1" stop-color="var(--ambient-deep)" stop-opacity=".35"/></linearGradient></defs>'+
+ '<path d="M0 0h1600v900H0z" fill="url(#ambientBase)"/>'+
+ '<g class="scene scene-ocean"><g class="ambient-drift drift-back"><path d="M-180 480C100 250 310 340 560 445S970 530 1220 355 1590 270 1780 390V1060H-180Z" fill="url(#ambientRibbon)"/>'+
+ '<path d="M-180 505C100 275 310 365 560 470S970 555 1220 380 1590 295 1780 415M-180 525C100 295 310 385 560 490S970 575 1220 400 1590 315 1780 435" class="contour"/></g>'+
+ '<g class="ambient-drift drift-front"><path d="M-180 650C90 505 325 530 590 655S1030 745 1280 570 1620 500 1780 590V1060H-180Z" fill="var(--ambient-deep)" opacity=".36"/>'+
+ '<path d="M-180 671C90 526 325 551 590 676S1030 766 1280 591 1620 521 1780 611M-180 691C90 546 325 571 590 696S1030 786 1280 611 1620 541 1780 631" class="contour"/></g></g>'+
+ '<g class="scene scene-aurora"><g class="ambient-drift drift-back"><path d="M-180 500C160 40 380 620 690 230S1100 30 1320 290 1600 300 1780 90V1060H-180Z" fill="url(#ambientRibbon)" opacity=".8"/>'+
+ '<path d="M-180 535C160 75 380 655 690 265S1100 65 1320 325 1600 335 1780 125M-180 560C160 100 380 680 690 290S1100 90 1320 350 1600 360 1780 150" class="contour"/></g>'+
+ '<g class="ambient-drift drift-front"><path d="M-180 720C130 460 420 730 760 515S1250 430 1780 550V1060H-180Z" fill="var(--ambient-deep)" opacity=".3"/></g></g>'+
+ '<g class="scene scene-dusk"><g class="ambient-drift drift-back"><path d="M-180 530C80 405 260 425 510 515S900 605 1190 440 1570 390 1780 465V1060H-180Z" fill="url(#ambientRibbon)"/>'+
+ '<path d="M-180 550C80 425 260 445 510 535S900 625 1190 460 1570 410 1780 485M-180 570C80 445 260 465 510 555S900 645 1190 480 1570 430 1780 505" class="contour"/></g>'+
+ '<g class="ambient-drift drift-front"><path d="M-180 690C80 570 300 630 550 710S1000 780 1290 620 1580 590 1780 650V1060H-180Z" fill="var(--ambient-deep)" opacity=".4"/></g></g>'+
+ '<g class="scene scene-forest"><g class="ambient-drift drift-back"><path d="M-180 500C60 360 180 430 400 385S720 490 930 395 1270 440 1470 355 1680 390 1780 365V1060H-180Z" fill="url(#ambientRibbon)"/>'+
+ '<path d="M-180 524C60 384 180 454 400 409S720 514 930 419 1270 464 1470 379 1680 414 1780 389" class="contour"/></g>'+
+ '<g class="ambient-drift drift-front"><path d="M-180 690C60 560 260 635 460 560S800 680 1040 580 1450 640 1780 530V1060H-180Z" fill="var(--ambient-deep)" opacity=".38"/>'+
+ '<path d="M-180 713C60 583 260 658 460 583S800 703 1040 603 1450 663 1780 553" class="contour"/></g></g></svg>';
 const shortcuts=[
  {name:'DuckDuckGo',url:'https://duckduckgo.com',brand:'duckduckgo'},
  {name:'YouTube',url:'https://www.youtube.com',brand:'youtube'},
@@ -36,8 +45,13 @@ const shortcuts=[
 ];
 const brands={'duckduckgo.com':'duckduckgo','google.com':'google','youtube.com':'youtube','github.com':'github','wikipedia.org':'wikipedia'};
 const favicons=new Map();
-let prefs={theme:'system',motion:true,waves:true};
-try{prefs={...prefs,...JSON.parse(localStorage.getItem('browserPreferences')||'{}')}}catch{}
+const defaultPrefs=()=>({theme:'system',motion:true,background:'ocean',glass:true,speed:1,intensity:.85});
+let prefs=defaultPrefs();
+try{
+ let saved=JSON.parse(localStorage.getItem('browserPreferences')||'{}');
+ prefs={...prefs,...saved};
+ if(!saved.background&&saved.waves===false)prefs.background='none';
+}catch{}
 const themeList=[
  {id:'system',name:'System',swatch:'linear-gradient(135deg,#e7edf1 50%,#303943 50%)'},
  {id:'light',name:'Light',swatch:'linear-gradient(135deg,#f4f6f7,#bacbd6)'},
@@ -45,22 +59,42 @@ const themeList=[
  {id:'ocean',name:'Ocean',swatch:'linear-gradient(135deg,#4da6ac,#173e52)'},
  {id:'dusk',name:'Dusk',swatch:'linear-gradient(135deg,#aa7899,#45334e)'}
 ];
+
+const backgrounds=[
+ {id:'ocean',name:'Ocean',swatch:'linear-gradient(145deg,#dcecf2,#76a9bf 65%,#477f9e)'},
+ {id:'aurora',name:'Aurora',swatch:'linear-gradient(145deg,#e6dcf5,#82c6bc 58%,#6961a6)'},
+ {id:'dusk',name:'Dusk',swatch:'linear-gradient(145deg,#f2d9d1,#b796b8 60%,#725a85)'},
+ {id:'forest',name:'Forest',swatch:'linear-gradient(145deg,#e1eadb,#91b6a2 60%,#527966)'},
+ {id:'none',name:'Plain',swatch:'linear-gradient(145deg,#e9edf0,#bfcbd4)'}
+];
 if(!themeList.some(t=>t.id===prefs.theme))prefs.theme='system';
+if(!backgrounds.some(t=>t.id===prefs.background))prefs.background='ocean';
 function applyPrefs(){
- let root=document.documentElement;root.dataset.theme=prefs.theme;root.dataset.motion=prefs.motion?'on':'off';root.dataset.waves=prefs.waves?'on':'off';
+ let root=document.documentElement;
+ root.dataset.theme=prefs.theme;root.dataset.motion=prefs.motion?'on':'off';root.dataset.background=prefs.background;
+ root.dataset.waves=prefs.background==='none'?'off':'on';root.dataset.glass=prefs.glass?'on':'off';
+ let speed=Math.max(.5,Math.min(2,Number(prefs.speed)||1)),intensity=Math.max(.25,Math.min(1,Number(prefs.intensity)||.85));
+ root.style.setProperty('--ambient-duration',(32/speed)+'s');root.style.setProperty('--ambient-opacity',String(intensity));
  try{localStorage.setItem('browserPreferences',JSON.stringify(prefs))}catch{}
  for(const b of $('themeChoices').children)b.setAttribute('aria-pressed',String(b.dataset.theme===prefs.theme));
- $('motionSetting').checked=!!prefs.motion;$('wavesSetting').checked=!!prefs.waves
+ for(const b of $('backgroundChoices').children)b.setAttribute('aria-pressed',String(b.dataset.background===prefs.background));
+ $('motionSetting').checked=!!prefs.motion;$('glassSetting').checked=!!prefs.glass;
+ $('speedSetting').value=speed;$('intensitySetting').value=intensity
 }
-for(const t of themeList){
- let b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset.theme=t.id;
- let sw=document.createElement('span');sw.className='swatch';sw.style.setProperty('--swatch',t.swatch);
- b.append(sw,document.createTextNode(t.name));b.onclick=()=>{prefs.theme=t.id;applyPrefs()};$('themeChoices').append(b)
+function choice(parent,item,key){
+ let b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset[key]=item.id;
+ let sw=document.createElement('span');sw.className='swatch';sw.style.setProperty('--swatch',item.swatch);
+ b.append(sw,document.createTextNode(item.name));b.onclick=()=>{prefs[key]=item.id;applyPrefs()};$(parent).append(b)
 }
+for(const t of themeList)choice('themeChoices',t,'theme');
+for(const b of backgrounds)choice('backgroundChoices',b,'background');
 $('motionSetting').onchange=e=>{prefs.motion=e.target.checked;applyPrefs()};
-$('wavesSetting').onchange=e=>{prefs.waves=e.target.checked;applyPrefs()};
-$('settingsReset').onclick=()=>{prefs={theme:'system',motion:true,waves:true};applyPrefs()};
+$('glassSetting').onchange=e=>{prefs.glass=e.target.checked;applyPrefs()};
+$('speedSetting').oninput=e=>{prefs.speed=Number(e.target.value);applyPrefs()};
+$('intensitySetting').oninput=e=>{prefs.intensity=Number(e.target.value);applyPrefs()};
+$('settingsReset').onclick=()=>{prefs=defaultPrefs();applyPrefs()};
 applyPrefs();
+document.addEventListener('visibilitychange',()=>{document.documentElement.dataset.paused=document.hidden?'on':'off'});
 
 let seq=1,active=1,tabs=[{id:1,entries:[{kind:'home'}],index:0}],saved=[],overlay=null,busy=false,secretMemory='',timer,chain=Promise.resolve();
 try{let v=JSON.parse(localStorage.getItem('bookmarks')||'[]');if(Array.isArray(v))saved=v.filter(b=>b&&typeof b.url==='string'&&typeof b.name==='string')}catch{}
@@ -87,7 +121,7 @@ function renderChrome(){
  chromeSignature=signature;
  $('tabs').replaceChildren();
  for(const t of tabs){
-  let e=entry(t),row=document.createElement('div');row.className='tab'+(t.id===active?' active':'')+(t.fresh?' enter':'');t.fresh=false;row.tabIndex=0;
+  let e=entry(t),row=document.createElement('div');row.className='tab'+(t.id===active?' active':'')+(t.fresh?' enter':'');t.fresh=false;row.tabIndex=0;row.setAttribute('role','tab');row.setAttribute('aria-selected',String(t.id===active));
   row.append(e.kind==='page'?siteIcon(e.url):(()=>{let n=document.createElement('span');n.className='site-icon';n.innerHTML=icon(e.kind==='search'?'search':'home');return n})());
   let label=document.createElement('span');label.className='label';label.textContent=titleOf(e);row.append(label);
   row.onclick=()=>switchTab(t.id);row.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===row)switchTab(t.id)};
@@ -97,7 +131,7 @@ function renderChrome(){
  for(const b of saved){
   let row=document.createElement('button');row.className='bookmark';row.append(siteIcon(b.url));
   let label=document.createElement('span');label.className='label';label.textContent=b.name;row.append(label);
-  row.onclick=()=>goPage(b.url);row.oncontextmenu=ev=>{ev.preventDefault();saved=saved.filter(x=>x.url!==b.url);persist();renderChrome()};row.title='Open bookmark · Right-click to remove';$('bookmarks').append(row)
+  row.onclick=()=>{if(overlay==='bookmarks')$('bookmarksDialog').close();goPage(b.url)};row.oncontextmenu=ev=>{ev.preventDefault();saved=saved.filter(x=>x.url!==b.url);persist();renderChrome()};row.title='Open bookmark · Right-click to remove';$('bookmarks').append(row)
  }
  }
  let t=tab(),e=entry();
@@ -223,6 +257,9 @@ async function openDialog(kind){
 }
 function afterDialog(){overlay=null;display(false)}
 $('settings').onclick=()=>openDialog('settings');
+$('bookmarksButton').onclick=()=>openDialog('bookmarks');
+$('bookmarksClose').onclick=()=>$('bookmarksDialog').close();
+$('bookmarksDialog').addEventListener('close',afterDialog);
 $('settingsClose').onclick=$('settingsDone').onclick=()=>$('settingsDialog').close();
 $('settingsDialog').addEventListener('close',afterDialog);
 $('settingsForm').onsubmit=e=>e.preventDefault();
@@ -371,3 +408,101 @@ $('cssKeep').onclick=()=>{
 $('cssRevert').onclick=()=>revertCss();
 $('cssReset').onclick=resetCustomCss;
 $('settingsDialog').addEventListener('close',()=>{revertCss();$('cssEditor').value=savedCss});
+
+
+// Weather is fetched by Rust only after a city is selected.
+const weatherPaths={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',
+ cloud:'<path d="M6.5 18a4.5 4.5 0 0 1-.7-8.9A6.2 6.2 0 0 1 17.7 8a5 5 0 0 1-.2 10z"/>',
+ partly:'<path d="M5 11a5 5 0 0 1 7-7m-4-2v2m-6 4 2 1m1-6 2 2"/><path d="M9 19a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1 3.5 3.5 0 0 1-.5 7z"/>',
+ rain:'<path d="M5 14a4 4 0 0 1 .7-7.8 6 6 0 0 1 11.5.6A3.8 3.8 0 0 1 19 14zM8 17l-1 3m6-3-1 3m6-3-1 3"/>',
+ snow:'<path d="M5 13a4 4 0 0 1 .7-7.8 6 6 0 0 1 11.5.6A3.8 3.8 0 0 1 19 13zM8 17v4m-2-2h4m7-2v4m-2-2h4"/>',
+ storm:'<path d="M5 14a4 4 0 0 1 .7-7.8 6 6 0 0 1 11.5.6A3.8 3.8 0 0 1 19 14h-4l-3 7 1-6H9"/>',
+ fog:'<path d="M4 10a5 5 0 0 1 5-5 6 6 0 0 1 11 5M3 14h18M5 18h14"/>',
+ moon:'<path d="M19 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 10 11z"/>'
+};
+function weatherType(code,day){
+ if(code===0)return day?'sun':'moon';
+ if(code<=2)return day?'partly':'cloud';
+ if(code===3)return 'cloud';
+ if(code===45||code===48)return 'fog';
+ if(code>=95)return 'storm';
+ if([71,73,75,77,85,86].includes(code))return 'snow';
+ return 'rain'
+}
+function weatherGlyph(type){return '<svg class="weather-glyph" viewBox="0 0 24 24" aria-hidden="true">'+(weatherPaths[type]||weatherPaths.partly)+'</svg>'}
+let locationChoice=null,conditions=null,weatherUnit='C',weatherTimer=0,weatherRequest=0,cityRequest=0,lastWeather=0;
+try{
+ let loc=JSON.parse(localStorage.getItem('weatherLocation')||'null');
+ if(loc&&typeof loc.name==='string'&&Number.isFinite(loc.latitude)&&Number.isFinite(loc.longitude)&&Math.abs(loc.latitude)<=90&&Math.abs(loc.longitude)<=180)locationChoice=loc;
+ weatherUnit=localStorage.getItem('weatherUnit')==='F'?'F':'C'
+}catch{}
+function saveWeather(){
+ try{
+  if(locationChoice)localStorage.setItem('weatherLocation',JSON.stringify(locationChoice));else localStorage.removeItem('weatherLocation');
+  localStorage.setItem('weatherUnit',weatherUnit)
+ }catch{}
+}
+function paintWeather(){
+ let type=conditions?weatherType(conditions.weather_code,!!conditions.is_day):'partly';
+ $('weatherIcon').innerHTML=weatherGlyph(type);
+ let label='Set weather',detail='Choose a city for weather';
+ if(locationChoice){
+  detail=locationChoice.name;
+  if(conditions){
+   let t=weatherUnit==='F'?conditions.temperature_2m*9/5+32:conditions.temperature_2m;
+   label=locationChoice.name+' · '+Math.round(t)+'°'+weatherUnit;detail=label
+  }else label=locationChoice.name+' · —'
+ }
+ $('weatherLabel').textContent=label;$('weatherWidget').title=detail;
+ $('weatherWidget').setAttribute('aria-label',detail+' · Weather settings');
+ $('weatherUnit').value=weatherUnit;$('weatherClear').disabled=!locationChoice;$('weatherRefresh').disabled=!locationChoice
+}
+async function fetchWeather(force=false){
+ clearTimeout(weatherTimer);
+ if(!locationChoice||document.hidden)return;
+ if(!force&&Date.now()-lastWeather<600000){
+  weatherTimer=setTimeout(()=>fetchWeather(),900000);return
+ }
+ const loc=locationChoice,request=++weatherRequest;lastWeather=Date.now();
+ try{
+  let result=await invoke('weather_current',{latitude:loc.latitude,longitude:loc.longitude});
+  if(request!==weatherRequest)return;
+  conditions=result;paintWeather();$('weatherStatus').textContent='Current conditions for '+loc.name+'.'
+ }catch{
+  if(request!==weatherRequest)return;
+  $('weatherStatus').textContent='Weather is unavailable. Try refreshing later.';
+  if(!conditions)$('weatherLabel').textContent=loc.name+' · —'
+ }finally{
+  if(request===weatherRequest&&locationChoice)weatherTimer=setTimeout(()=>fetchWeather(),900000)
+ }
+}
+$('weatherWidget').onclick=()=>{paintWeather();openDialog('weather')};
+$('weatherDialog').addEventListener('close',afterDialog);
+$('weatherClose').onclick=()=>$('weatherDialog').close();
+$('weatherSearchForm').onsubmit=async ev=>{
+ ev.preventDefault();let q=$('cityQuery').value.trim();if(q.length<2)return;
+ let request=++cityRequest;$('cityResults').replaceChildren();$('weatherStatus').textContent='Searching cities…';
+ try{
+  let places=await invoke('weather_lookup',{query:q});if(request!==cityRequest)return;
+  $('weatherStatus').textContent=places.length?'Select a location.':'No matching cities found.';
+  for(const p of places){
+   let b=document.createElement('button');b.type='button';b.className='city-option';
+   b.textContent=[p.name,p.admin1,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ');
+   b.onclick=()=>{
+    locationChoice=p;conditions=null;lastWeather=0;++weatherRequest;saveWeather();paintWeather();
+    $('cityResults').replaceChildren();$('cityQuery').value='';$('weatherDialog').close();fetchWeather(true)
+   };
+   $('cityResults').append(b)
+  }
+ }catch{if(request===cityRequest)$('weatherStatus').textContent='City search is unavailable. Try again.'}
+};
+$('weatherUnit').onchange=e=>{weatherUnit=e.target.value==='F'?'F':'C';saveWeather();paintWeather()};
+$('weatherClear').onclick=()=>{
+ locationChoice=null;conditions=null;lastWeather=0;++weatherRequest;clearTimeout(weatherTimer);saveWeather();paintWeather();
+ $('weatherStatus').textContent='Location cleared.';$('cityResults').replaceChildren()
+};
+$('weatherRefresh').onclick=()=>fetchWeather(true);
+$('weatherCredit').onclick=ev=>{ev.preventDefault();invoke('open_external',{url:'https://open-meteo.com'}).catch(err=>toast(String(err)))};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&locationChoice)fetchWeather()});
+paintWeather();if(locationChoice)fetchWeather();

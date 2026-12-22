@@ -2,34 +2,36 @@
 <html lang="en" data-theme="system" data-motion="on" data-waves="on">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Browser</title><link rel="stylesheet" href="style.css"><style id="customTheme"></style></head>
 <body>
-<header class="titlebar"><div class="traffic" aria-label="Window controls"><button id="winClose" title="Close window" aria-label="Close window"><span>×</span></button><button id="winMin" title="Minimize window" aria-label="Minimize window"><span>−</span></button><button id="winMax" title="Maximize or restore window" aria-label="Maximize or restore window"><span>+</span></button></div><div class="title-drag" data-tauri-drag-region>Open Browser</div></header>
-<aside class="sidebar">
-  <div class="brand"><img src="logo.svg" alt=""><strong>Open Browser</strong></div>
-  <div class="section-head">WORKSPACE <button id="new" title="New tab" aria-label="New tab"></button></div>
-  <div id="tabs" class="side-list"></div>
-  <div class="section-head bookmarks-head">BOOKMARKS <button id="addBookmark" title="Bookmark this page" aria-label="Bookmark this page"></button></div>
-  <div id="bookmarks" class="side-list"></div>
-  <div class="side-bottom"><button class="avatar" id="avatar" title="Change profile picture" aria-label="Change profile picture">O</button><div class="profile"><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div><button id="settings" title="Settings" aria-label="Settings"></button></div>
-</aside>
+<div id="ambient" aria-hidden="true"><div id="ambientArt"></div></div>
+<header class="titlebar">
+  <div class="traffic" aria-label="Window controls"><button id="winClose" title="Close window" aria-label="Close window"><span>×</span></button><button id="winMin" title="Minimize window" aria-label="Minimize window"><span>−</span></button><button id="winMax" title="Maximize or restore window" aria-label="Maximize or restore window"><span>+</span></button></div>
+  <div class="title-brand" data-tauri-drag-region title="Open Browser"><img src="logo.svg" alt=""></div>
+  <div id="tabs" class="top-tabs" role="tablist" aria-label="Browser tabs"></div>
+  <button id="new" class="title-button" title="New tab" aria-label="New tab"></button>
+  <div class="title-drag" data-tauri-drag-region></div>
+  <button id="weatherWidget" class="weather-widget" title="Weather settings" aria-label="Weather settings"><span id="weatherIcon"></span><span id="weatherLabel">Set weather</span></button>
+</header>
 <main>
   <header class="toolbar">
     <div class="nav"><button id="back" title="Back" aria-label="Back"></button><button id="forward" title="Forward" aria-label="Forward"></button><button id="reload" title="Reload" aria-label="Reload"></button></div>
     <form id="addressForm"><span id="addressIcon"></span><input id="address" aria-label="Search or enter address" placeholder="Search DuckDuckGo or enter an address" autocomplete="off" spellcheck="false"><button type="button" id="star" title="Bookmark page" aria-label="Bookmark page"></button></form>
+    <button id="bookmarksButton" class="tool-button" title="Bookmarks" aria-label="Bookmarks"></button>
     <button id="openExternal" class="tool-button" title="Open in system browser" aria-label="Open in system browser"></button>
     <button id="signin" class="signin"><img src="icons/google.svg" alt=""><span id="signinText">Sign in</span></button>
+    <button id="settings" class="tool-button" title="Settings" aria-label="Settings"></button>
+    <button class="avatar toolbar-avatar" id="avatar" title="Change profile picture" aria-label="Change profile picture">O</button>
     <div id="loadBar" aria-hidden="true"></div>
   </header>
   <div id="viewport">
     <section id="home" class="home">
       <div class="intro"><div class="eyebrow"><span class="dot"></span> PERSONAL WORKSPACE</div><h1>New tab</h1><p>Your space to explore.</p></div>
       <form id="homeSearch" class="home-search"><span id="homeSearchIcon"></span><input id="homeQuery" aria-label="Search DuckDuckGo" placeholder="Search with DuckDuckGo or enter a URL" autocomplete="off"><button type="submit">Search <span>↗</span></button></form>
-      <div class="wave-panel home-wave"><div class="wave-art" data-wave="home"></div><div class="wave-caption"><span>OPEN COLLECTION</span><b>Ocean waves</b></div></div>
       <div class="quick-head"><h2>Quick access</h2><span>YOUR SHORTCUTS</span></div>
       <div class="quick" id="quick"></div>
       <div class="hint"><span>⌘ / Ctrl + L</span> Address bar <i>·</i> <span>⌘ / Ctrl + T</span> New tab <i>·</i> <span>⌘ / Ctrl + ,</span> Settings</div>
     </section>
     <section id="results" class="results" hidden>
-      <div class="wave-panel result-wave"><div class="wave-art" data-wave="results"></div><div class="result-heading"><span>DUCKDUCKGO SEARCH</span><h1 id="resultQuery"></h1></div></div>
+      <div class="search-heading"><span>DUCKDUCKGO SEARCH</span><h1 id="resultQuery"></h1></div>
       <div class="result-head"><h2>Search results</h2><button id="ddgDirect">Open in system browser ↗</button></div>
       <div id="searchWebSlot">
         <div id="searchFallback" class="search-status" hidden>
@@ -63,11 +65,16 @@
     </div>
     <div id="appearancePanel" role="tabpanel" aria-labelledby="appearanceTab">
       <fieldset><legend>Theme</legend><div id="themeChoices" class="theme-choices"></div></fieldset>
+      <fieldset><legend>Live background</legend>
+        <div id="backgroundChoices" class="background-choices"></div>
+        <label class="setting-row"><span><b>Glass surfaces</b><small>Translucent browser controls</small></span><input id="glassSetting" type="checkbox"></label>
+        <label class="setting-row"><span><b>Motion speed</b><small>Background animation pace</small></span><input id="speedSetting" type="range" min="0.5" max="2" step="0.25"></label>
+        <label class="setting-row"><span><b>Wave intensity</b><small>Background visibility</small></span><input id="intensitySetting" type="range" min="0.25" max="1" step="0.05"></label>
+      </fieldset>
       <fieldset><legend>Motion</legend>
         <label class="setting-row"><span><b>Interface animations</b><small>Smooth transitions and wave motion</small></span><input id="motionSetting" type="checkbox"></label>
-        <label class="setting-row"><span><b>Wave artwork</b><small>Show wave backgrounds</small></span><input id="wavesSetting" type="checkbox"></label>
       </fieldset>
-      <fieldset><legend>Profile picture</legend>
+      <fieldset><legend>Profile picture</legend><div class="profile-details"><b id="profileName">Local profile</b><small id="profileEmail">Personal workspace</small></div>
         <div class="profile-setting"><span id="profilePreview" class="avatar">O</span><div><label class="file-button" for="pictureFile">Choose picture</label><input id="pictureFile" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="removePicture">Remove</button><small>PNG, JPEG or WebP, up to 5 MB</small></div></div>
       </fieldset>
     </div>
@@ -83,6 +90,20 @@
     </div>
     <div class="dialog-actions"><button type="button" id="settingsReset">Reset appearance</button><button type="button" id="settingsDone">Done</button></div>
   </form>
+</dialog>
+<dialog id="bookmarksDialog" aria-labelledby="bookmarksTitle">
+  <div class="dialog-content"><div class="dialog-top"><span class="dialog-icon" id="bookmarksIcon"></span><button type="button" id="bookmarksClose" aria-label="Close bookmarks">×</button></div>
+  <h2 id="bookmarksTitle">Bookmarks</h2><div id="bookmarks" class="bookmark-list"></div>
+  <div class="dialog-actions"><button type="button" id="addBookmark" class="primary">Bookmark current page</button></div></div>
+</dialog>
+<dialog id="weatherDialog" aria-labelledby="weatherTitle">
+  <div class="dialog-content"><div class="dialog-top"><span class="dialog-icon" id="weatherDialogIcon"></span><button type="button" id="weatherClose" aria-label="Close weather">×</button></div>
+  <h2 id="weatherTitle">Weather</h2><p>Choose a city to show current conditions.</p>
+  <form id="weatherSearchForm"><label for="cityQuery">City or postal code</label><div class="weather-search"><input id="cityQuery" maxlength="80" placeholder="Search for a city" required><button type="submit" class="primary">Search</button></div></form>
+  <div id="cityResults" aria-live="polite"></div><p id="weatherStatus" role="status"></p>
+  <label class="setting-row"><span><b>Temperature unit</b></span><select id="weatherUnit"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select></label>
+  <div class="dialog-actions"><button type="button" id="weatherClear">Clear location</button><button type="button" id="weatherRefresh">Refresh</button></div>
+  <small class="weather-credit">Weather data by <a href="https://open-meteo.com" id="weatherCredit">Open-Meteo</a></small></div>
 </dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>

@@ -183,6 +183,7 @@ fn open_external(url:String) -> Result<(),String> {
 }
 mod auth;
 mod site_icon;
+mod weather;
 fn main() {
     tauri::Builder::default()
         .on_window_event(|window,event| {
@@ -191,6 +192,6 @@ fn main() {
             }
         })
         .invoke_handler(tauri::generate_handler![show_page,hide_page,close_page,resize_page,reload_page,
-            video_fullscreen,window_action,open_external,auth::google_sign_in,site_icon::site_icon])
+            video_fullscreen,window_action,open_external,auth::google_sign_in,site_icon::site_icon,weather::weather_lookup,weather::weather_current])
         .run(tauri::generate_context!()).expect("error running Open Browser");
 }

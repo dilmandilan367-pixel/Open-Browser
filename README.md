@@ -8,7 +8,7 @@ Install Rust, the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisit
 
 ## Search and icons
 
-Searches from the address bar and new-tab page use DuckDuckGo. The main DuckDuckGo results page opens beneath the browser’s wave header. Use the toolbar to open the search in your system browser if needed. Common site marks are bundled locally from [Simple Icons](https://simpleicons.org/) (CC0 project license, subject to brand trademark rights). Other sites use their conventional favicon when a public address and a supported image are available. Requests are limited in size and do not follow redirects.
+Searches from the address bar and new-tab page use DuckDuckGo. The main DuckDuckGo results page opens beneath the browser controls. Use the toolbar to open the search in your system browser if needed. Common site marks are bundled locally from [Simple Icons](https://simpleicons.org/) (CC0 project license, subject to brand trademark rights). Other sites use their conventional favicon when a public address and a supported image are available. Requests are limited in size and do not follow redirects.
 
 ## Google sign-in
 
@@ -20,7 +20,7 @@ Google sign-in identifies the browser profile only. It does not sync bookmarks o
 
 ## Scope
 
-Tabs retain their native page views when switched. The shell keeps navigation history, including searches. Bookmarks and appearance settings are stored locally. Choose System, Light, Dark, Ocean, or Dusk in Settings, and toggle interface motion or wave backgrounds. System reduced-motion preferences are respected. Use the toolbar’s external-browser button when a site requires a full browser. Video playback and sign-in support depend on the platform webview. The platform webview supplies cookies and rendering. This is an early browser shell, without extensions, download management, a dedicated browser engine, or production security hardening.
+Tabs retain their native page views when switched. The shell keeps navigation history, including searches. Bookmarks and appearance settings are stored locally. Choose System, Light, Dark, Ocean, or Dusk in Settings. Select a full-window Ocean, Aurora, Dusk, Forest, or plain background, and adjust motion speed, intensity, and glass controls. Reduced-motion preferences are respected. System reduced-motion preferences are respected. Use the toolbar’s external-browser button when a site requires a full browser. Video playback and sign-in support depend on the platform webview. The platform webview supplies cookies and rendering. This is an early browser shell, without extensions, download management, a dedicated browser engine, or production security hardening.
 
 ## Installers
 
@@ -39,3 +39,11 @@ Settings includes System, Light, Dark, Ocean and Dusk themes, a profile picture 
 The browser stores the resized profile picture and custom CSS locally. Video fullscreen expands the active webview and window to the screen. Press Escape to leave fullscreen. Behavior depends on the site's fullscreen support and the platform webview.
 
 Run `node tests/ui-smoke.cjs`, `node tests/video-bridge-smoke.cjs` and `cargo test` for the automated checks.
+
+## Live backgrounds and weather
+
+Tabs sit across the top of the window. The live wallpaper fills the browser workspace, with lightweight animated vector layers and optional translucent controls. Websites render in their own native webviews and retain their own backgrounds. Motion pauses when the app is hidden and can be disabled in Settings.
+
+Select the weather button at the top right, search for a city, and choose a result. The widget displays current conditions in Celsius or Fahrenheit and refreshes every 15 minutes while visible. City search and weather requests run in Rust using [Open-Meteo](https://open-meteo.com/). The selected city and unit are stored locally. No automatic device location is requested. Review the provider's terms before commercial distribution.
+
+The desktop icon and interface logo use a matching wave design. Glass effects are limited to browser controls and can be disabled for lower graphics usage.

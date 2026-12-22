@@ -25,6 +25,8 @@ function createHarness(source){
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const window={__TAURI__:{core:{invoke:async(cmd,args)=>{
   calls.push({cmd,args});
+  if(cmd==='weather_lookup')return [{name:'Baghdad',latitude:33.3,longitude:44.4,country:'Iraq'}];
+  if(cmd==='weather_current')return {temperature_2m:30,weather_code:0,is_day:1};
   if(cmd==='show_page'&&failPage)throw Error('View failed');
   return null
  }},event:{listen:(name,fn)=>{listeners.set(name,fn);return Promise.resolve(()=>{})}}}};
@@ -52,6 +54,18 @@ async function run(source){
  a.prefs.theme='ocean';a.applyPrefs();assert.equal(h.document.documentElement.dataset.theme,'ocean');
  assert.equal(JSON.parse(h.storage.get('browserPreferences')).theme,'ocean');
  let el=id=>h.document.getElementById(id);
+ a.prefs.background='aurora';a.prefs.glass=false;a.applyPrefs();
+ assert.equal(h.document.documentElement.dataset.background,'aurora');
+ assert.equal(h.document.documentElement.dataset.glass,'off');
+ el('cityQuery').value='Baghdad';
+ await el('weatherSearchForm').onsubmit({preventDefault(){}});
+ assert.equal(el('cityResults').children.length,1);
+ el('cityResults').children[0].onclick();await Promise.resolve();await Promise.resolve();
+ assert(h.calls.some(c=>c.cmd==='weather_current'&&c.args.latitude===33.3));
+ assert.match(el('weatherLabel').textContent,/Baghdad.*30/);
+ el('weatherUnit').onchange({target:{value:'F'}});
+ assert.match(el('weatherLabel').textContent,/86/);
+ el('weatherClear').onclick();assert.equal(el('weatherLabel').textContent,'Set weather');
  el('cssEditor').value=':root { --accent: #5685aa; }';
  el('cssPreview').onclick();assert.equal(el('customTheme').textContent,el('cssEditor').value);
  el('cssKeep').onclick();assert.equal(h.storage.get('customCss'),el('cssEditor').value);
